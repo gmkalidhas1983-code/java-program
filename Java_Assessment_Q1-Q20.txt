@@ -1,0 +1,601 @@
+JAVA ASSESSMENT 
+
+
+Q1. SMART ELECTRICITY BILLING SYSTEM
+
+import java.util.Scanner;
+
+public class Main { public static void main(String[] args) { Scanner sc
+= new Scanner(System.in);
+
+        String name = sc.nextLine();
+        int units = sc.nextInt();
+
+        double bill = 50;
+
+        if (units <= 100) {
+            bill += units * 2;
+        } else if (units <= 200) {
+            bill += 100 * 2 + (units - 100) * 3;
+        } else {
+            bill += 100 * 2 + 100 * 3
+                    + (units - 200) * 5;
+        }
+
+        System.out.println("Customer Name: " + name);
+        System.out.println("Units Consumed: " + units);
+        System.out.println("Total Bill: " + bill);
+
+        sc.close();
+    }
+
+}
+
+Q2. ONLINE SHOPPING DISCOUNT CALCULATOR
+
+import java.util.Scanner;
+
+public class Main { public static void main(String[] args) { Scanner sc
+= new Scanner(System.in);
+
+        double amount = sc.nextDouble();
+        boolean premium = sc.nextBoolean();
+
+        int discount;
+
+        if (amount < 1000) {
+            discount = 0;
+        } else if (amount < 5000) {
+            discount = 10;
+        } else if (amount < 10000) {
+            discount = 20;
+        } else {
+            discount = 30;
+        }
+
+        double finalAmount = amount -
+                (amount * discount / 100);
+
+        int premiumDiscount = 0;
+
+        if (premium) {
+            premiumDiscount = 5;
+            finalAmount -= finalAmount * 5 / 100;
+        }
+
+        System.out.println("Purchase Amount: " + amount);
+        System.out.println("Discount: " + discount + "%");
+        System.out.println("Premium Discount: "
+                + premiumDiscount + "%");
+        System.out.println("Final Amount: " + finalAmount);
+
+        sc.close();
+    }
+
+}
+
+Q3. ATM CASH WITHDRAWAL SYSTEM
+
+import java.util.Scanner;
+
+public class Main { public static void main(String[] args) { Scanner sc
+= new Scanner(System.in);
+
+        int balance = sc.nextInt();
+        int withdrawal = sc.nextInt();
+
+        if (withdrawal <= 0) {
+            System.out.println("Invalid Withdrawal Amount");
+        } else if (withdrawal % 100 != 0) {
+            System.out.println("Amount Must Be Divisible By 100");
+        } else if (withdrawal > balance) {
+            System.out.println("Insufficient Balance");
+        } else {
+            balance -= withdrawal;
+
+            System.out.println("Withdrawal Successful");
+            System.out.println("Remaining Balance: " + balance);
+        }
+
+        sc.close();
+    }
+
+}
+
+Q4. EMPLOYEE PERFORMANCE ANALYZER
+
+import java.util.Scanner;
+
+public class Main { public static void main(String[] args) { Scanner sc
+= new Scanner(System.in);
+
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        int c = sc.nextInt();
+
+        int total = a + b + c;
+        double average = total / 3.0;
+
+        String grade;
+
+        if (a < 35 || b < 35 || c < 35) {
+            grade = "Fail";
+        } else if (average >= 90) {
+            grade = "A";
+        } else if (average >= 80) {
+            grade = "B";
+        } else if (average >= 70) {
+            grade = "C";
+        } else if (average >= 60) {
+            grade = "D";
+        } else {
+            grade = "Fail";
+        }
+
+        System.out.println("Total: " + total);
+        System.out.printf("Average: %.2f%n", average);
+        System.out.println("Grade: " + grade);
+
+        sc.close();
+    }
+
+}
+
+
+Q5. SMART PARKING FEE CALCULATOR
+
+import java.util.Scanner;
+
+public class Main {
+
+    static int calculateParkingFee(int hours) {
+        int fee = 0;
+
+        if (hours <= 2) {
+            fee = hours * 20;
+        } else if (hours <= 5) {
+            fee = 2 * 20 + (hours - 2) * 15;
+        } else {
+            fee = 2 * 20 + 3 * 15
+                    + (hours - 5) * 10;
+        }
+
+        return fee;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int hours = sc.nextInt();
+
+        System.out.println("Parking Fee: "
+                + calculateParkingFee(hours));
+
+        sc.close();
+    }
+
+}
+
+Q6. DIGITAL WALLET TRANSACTION ANALYZER
+
+import java.util.Scanner;
+
+public class Main { public static void main(String[] args) { Scanner sc
+= new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        int deposits = 0;
+        int withdrawals = 0;
+
+        for (int i = 0; i < n; i++) {
+            int amount = sc.nextInt();
+
+            if (amount > 0) {
+                deposits += amount;
+            } else {
+                withdrawals += Math.abs(amount);
+            }
+        }
+
+        int net = deposits - withdrawals;
+
+        System.out.println("Total Deposits: " + deposits);
+        System.out.println("Total Withdrawals: " + withdrawals);
+        System.out.println("Net Amount: " + net);
+
+        sc.close();
+    }
+
+}
+
+Q7. FOOD DELIVERY DISTANCE CALCULATOR
+
+import java.util.Scanner;
+
+public class Main {
+
+    static int calculateDeliveryCharge(int distance) {
+        int charge;
+
+        if (distance <= 3) {
+            charge = distance * 20;
+        } else if (distance <= 7) {
+            charge = 3 * 20 + (distance - 3) * 15;
+        } else {
+            charge = 3 * 20 + 4 * 15
+                    + (distance - 7) * 10;
+        }
+
+        return charge;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int distance = sc.nextInt();
+
+        System.out.println("Delivery Charge: "
+                + calculateDeliveryCharge(distance));
+
+        sc.close();
+    }
+
+}
+
+Q8. ELECTRICITY METER NUMBER ANALYZER – ARMSTRONG NUMBER
+
+import java.util.Scanner;
+
+public class Main {
+
+    static boolean isArmstrong(int number) {
+        int original = number;
+        int temp = number;
+        int digits = 0;
+        int sum = 0;
+
+        if (number == 0) {
+            digits = 1;
+        }
+
+        while (temp > 0) {
+            digits++;
+            temp /= 10;
+        }
+
+        temp = number;
+
+        while (temp > 0) {
+            int digit = temp % 10;
+            sum += (int) Math.pow(digit, digits);
+            temp /= 10;
+        }
+
+        return sum == original;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int number = sc.nextInt();
+
+        if (isArmstrong(number)) {
+            System.out.println(number
+                    + " is an Armstrong Number");
+        } else {
+            System.out.println(number
+                    + " is Not an Armstrong Number");
+        }
+
+        sc.close();
+    }
+
+}
+
+
+Q9. RECURSIVE LOAN PAYMENT CALCULATOR
+
+import java.util.Scanner;
+
+public class Main {
+
+    static int calculateTotal(int payment, int months) {
+        if (months == 0) {
+            return 0;
+        }
+
+        return payment + calculateTotal(payment, months - 1);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int payment = sc.nextInt();
+        int months = sc.nextInt();
+
+        System.out.println("Total Payment: "
+                + calculateTotal(payment, months));
+
+        sc.close();
+    }
+
+}
+
+Q10. RECURSIVE WAREHOUSE BOX COUNTER
+
+import java.util.Scanner;
+
+public class Main {
+
+    static int calculateBoxes(int n) {
+        if (n == 0) {
+            return 0;
+        }
+
+        return n + calculateBoxes(n - 1);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        System.out.println("Total Boxes: "
+                + calculateBoxes(n));
+
+        sc.close();
+    }
+
+}
+
+
+Q11. EMPLOYEE SALARY MANAGEMENT
+
+import java.util.Scanner;
+
+class Employee { int id; String name; double basicSalary; double bonus;
+
+    void acceptDetails(int id, String name,
+                       double basicSalary, double bonus) {
+        this.id = id;
+        this.name = name;
+        this.basicSalary = basicSalary;
+        this.bonus = bonus;
+    }
+
+    double calculateSalary() {
+        return basicSalary + bonus;
+    }
+
+    void display() {
+        System.out.println("Employee ID: " + id);
+        System.out.println("Employee Name: " + name);
+        System.out.println("Basic Salary: " + basicSalary);
+        System.out.println("Bonus: " + bonus);
+        System.out.println("Total Salary: " + calculateSalary());
+    }
+
+}
+
+public class Main { public static void main(String[] args) { Scanner sc
+= new Scanner(System.in);
+
+        Employee e = new Employee();
+
+        int id = sc.nextInt();
+        sc.nextLine();
+
+        String name = sc.nextLine();
+
+        double salary = sc.nextDouble();
+        double bonus = sc.nextDouble();
+
+        e.acceptDetails(id, name, salary, bonus);
+        e.display();
+
+        sc.close();
+    }
+
+}
+
+
+
+Q12. STUDENT RESULT MANAGEMENT
+
+import java.util.Scanner;
+
+class Student { private int rollNumber; private String name; private int
+marks;
+
+    void setDetails(int rollNumber, String name, int marks) {
+        this.rollNumber = rollNumber;
+        this.name = name;
+        setMarks(marks);
+    }
+
+    void setMarks(int marks) {
+        if (marks >= 0 && marks <= 100) {
+            this.marks = marks;
+        }
+    }
+
+    int getMarks() {
+        return marks;
+    }
+
+    String calculateGrade() {
+        if (marks >= 90) {
+            return "A";
+        } else if (marks >= 75) {
+            return "B";
+        } else if (marks >= 60) {
+            return "C";
+        } else {
+            return "Fail";
+        }
+    }
+
+    void display() {
+        System.out.println("Roll Number: " + rollNumber);
+        System.out.println("Student Name: " + name);
+        System.out.println("Marks: " + getMarks());
+        System.out.println("Grade: " + calculateGrade());
+    }
+
+}
+
+public class Main { public static void main(String[] args) { Scanner sc
+= new Scanner(System.in);
+
+        int roll = sc.nextInt();
+        sc.nextLine();
+
+        String name = sc.nextLine();
+        int marks = sc.nextInt();
+
+        Student s = new Student();
+
+        s.setDetails(roll, name, marks);
+        s.display();
+
+        sc.close();
+    }
+
+}
+
+Q13. ONLINE PAYMENT GATEWAY
+
+import java.util.Scanner;
+
+class Payment { void processPayment(double amount) {
+System.out.println(“Payment Processing”); } }
+
+class UPIPayment extends Payment { @Override void processPayment(double
+amount) { double charge = amount * 0.01; double total = amount + charge;
+
+        System.out.println("Payment Method: UPI");
+        System.out.println("Transaction Amount: " + amount);
+        System.out.println("Additional Charge: " + charge);
+        System.out.println("Final Amount: " + total);
+    }
+
+}
+
+class CardPayment extends Payment { @Override void processPayment(double
+amount) { double charge = amount * 0.02; double total = amount + charge;
+
+        System.out.println("Payment Method: CARD");
+        System.out.println("Transaction Amount: " + amount);
+        System.out.println("Additional Charge: " + charge);
+        System.out.println("Final Amount: " + total);
+    }
+
+}
+
+public class Main { public static void main(String[] args) { Scanner sc
+= new Scanner(System.in);
+
+        String type = sc.nextLine();
+        double amount = sc.nextDouble();
+
+        Payment p;
+
+        if (type.equalsIgnoreCase("UPI")) {
+            p = new UPIPayment();
+        } else {
+            p = new CardPayment();
+        }
+
+        p.processPayment(amount);
+
+        sc.close();
+    }
+
+}
+
+
+Q14. GROCERY SHOPPING CART
+
+import java.util.ArrayList; import java.util.Scanner;
+
+public class Main { public static void main(String[] args) { Scanner sc
+= new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        ArrayList<Integer> prices = new ArrayList<>();
+
+        int total = 0;
+        int highest = Integer.MIN_VALUE;
+        int lowest = Integer.MAX_VALUE;
+
+        for (int i = 0; i < n; i++) {
+            int price = sc.nextInt();
+
+            prices.add(price);
+            total += price;
+
+            if (price > highest) {
+                highest = price;
+            }
+
+            if (price < lowest) {
+                lowest = price;
+            }
+        }
+
+        System.out.println("Product Prices: " + prices);
+        System.out.println("Total Price: " + total);
+        System.out.println("Highest Price: " + highest);
+        System.out.println("Lowest Price: " + lowest);
+
+        sc.close();
+    }
+
+}
+
+Q15. STUDENT ATTENDANCE MANAGEMENT
+
+import java.util.ArrayList; import java.util.Scanner;
+
+public class Main { public static void main(String[] args) { Scanner sc
+= new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        ArrayList<Integer> attendance = new ArrayList<>();
+
+        for (int i = 0; i < n; i++) {
+            attendance.add(sc.nextInt());
+        }
+
+        int newStudent = sc.nextInt();
+        int removeStudent = sc.nextInt();
+        int searchStudent = sc.nextInt();
+
+        attendance.add(newStudent);
+
+        System.out.println("Student Added: " + newStudent);
+
+        if (attendance.remove(Integer.valueOf(removeStudent))) {
+            System.out.println("Student Removed: " + removeStudent);
+        }
+
+        if (attendance.contains(searchStudent)) {
+            System.out.println("Student " + searchStudent
+                    + " is Present");
+        } else {
+            System.out.println("Student " + searchStudent
+                    + " is Absent");
+        }
+
+        System.out.println("Final Attendance: " + attendance);
+
+        sc.close();
+    }
+
+}
+
+
+
